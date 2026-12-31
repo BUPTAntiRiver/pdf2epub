@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+*/.venv/
+.venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.DS_Store
+
+# Generated examples (recreate with `make demo`)
+examples/demo.pdf
+examples/demo.epub
+examples/demo.report.json
+
+# Local OCR / MinerU runtime
+tessdata_best/
+.mineru/
+.mineru-home/
+.modelscope-cache/
+.hf-cache/
+.home/
+.uv-cache/
+.tmp/
+
+# Local run artefacts
+*.log
+page_*.png
+
+# Local conversions
+output/

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf2epub"
+version = "0.1.0"
+description = "Convert PDF books into clean, text-only EPUB files with a fixed typographic template."
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.10"
+dependencies = [
+    "PyMuPDF>=1.24",
+]
+authors = [
+    { name = "pdf2epub contributors" },
+]
+keywords = ["pdf", "epub", "ebook", "conversion", "ocr"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Text Processing",
+]
+
+[project.optional-dependencies]
+mineru = ["mineru>=4.0,<5"]
+test = ["Pillow>=10"]
+
+[project.scripts]
+pdf2epub = "pdf2epub.cli:main"
+pdf2epub-mineru = "pdf2epub.mineru_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pdf2epub*"]
+
+[tool.setuptools.package-data]
+pdf2epub = ["templates/*.css", "templates/*.xhtml"]
